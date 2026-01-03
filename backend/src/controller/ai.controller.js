@@ -1,14 +1,14 @@
 const aiService = require('../services/ai.services');
 
-module.exports.getResponse = async (req, res) => {
+module.exports.getReview = async (req, res) => {
   try {
-    const prompt = req.query.prompt;
+    const code = req.body.code;
 
-    if (!prompt) {
+    if (!code) {
       return res.status(400).json({ error: 'Prompt query parameter is required' });
     }
 
-    const aiResponse = await aiService(prompt);
+    const aiResponse = await aiService(code);
 
     res.send(aiResponse);
   } catch (error) {

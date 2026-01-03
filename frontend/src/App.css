@@ -1,0 +1,429 @@
+@font-face {
+  font-family: 'Unicode00xxSquare';
+  src: url('./assets/fonts/unicode-00xx-square.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+html,
+body,
+#root {
+  height: 100vh;
+  width: 100%;
+}
+
+main {
+  height: 100vh;
+  width: 100%;
+  padding: 1rem 1.5rem 1.5rem 1.5rem;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  background-color: var(--primary-bg);
+  position: relative;
+}
+
+.header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.5rem 0.5rem 0.5rem;
+}
+
+.header h3 {
+  font-family: 'Unicode00xxSquare', sans-serif;
+  font-size: 1.8rem;
+  font-weight: normal;
+  color: var(--text-highlight);
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  letter-spacing: 1px;
+}
+
+.header h3::before {
+  content: none;
+}
+
+main .left,
+main .right {
+  height: 100%;
+  border-radius: 0.8rem;
+  box-shadow: 0 4px 6px var(--shadow);
+  overflow: hidden;
+}
+
+/* ==================== LEFT PANEL (CODE EDITOR) ==================== */
+
+main .left {
+  background-color: var(--secondary-bg);
+  position: relative;
+  border: 1px solid var(--border-color);
+}
+
+.left .code,
+.code pre,
+.code pre code {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  border-radius: 0.8rem;
+  background-color: var(--code-bg) !important;
+}
+
+main .left .review {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background-color: var(--tertiary-bg);
+  /* Use tertiary for better contrast or matching */
+  color: var(--text-primary);
+  padding: 0.6rem 2rem;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  font-size: 1.1rem;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid #666;
+  /* Grey border for Dark Mode */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Light Mode Overrides for Button */
+[data-theme="light"] main .left .review {
+  border: 1px solid #000;
+  /* Black border for Light Mode */
+  background-color: #fff;
+  color: #000;
+}
+
+main .left .review:hover {
+  background-color: var(--secondary-bg);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="light"] main .left .review:hover {
+  background-color: #f0f0f0;
+}
+
+main .left .review:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+main .left .theme-toggle {
+  display: none;
+  /* Hide old toggle class if it still exists in DOM */
+}
+
+/* New Theme Toggle Styling inside Header */
+.header .theme-toggle {
+  background-color: var(--tertiary-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.2s ease;
+  user-select: none;
+  box-shadow: 0 2px 5px var(--shadow);
+}
+
+.header .theme-toggle:hover {
+  background-color: var(--secondary-bg);
+  transform: scale(1.1);
+  border-color: var(--accent-blue);
+}
+
+/* ==================== RIGHT PANEL (REVIEW OUTPUT) ==================== */
+
+main .right {
+  background-color: var(--secondary-bg);
+  padding: 2rem;
+  overflow-y: auto;
+  font-size: 1rem;
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', sans-serif;
+  line-height: 1.7;
+  border: 1px solid var(--border-color);
+}
+
+/* Custom Scrollbar for right panel */
+main .right::-webkit-scrollbar {
+  width: 8px;
+}
+
+main .right::-webkit-scrollbar-track {
+  background: var(--tertiary-bg);
+  border-radius: 10px;
+}
+
+main .right::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 10px;
+}
+
+main .right::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* ==================== MARKDOWN CONTENT STYLING ==================== */
+
+/* Headings */
+main .right h1,
+main .right h2,
+main .right h3,
+main .right h4,
+main .right h5,
+main .right h6 {
+  color: var(--text-highlight);
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+main .right h1 {
+  font-size: 2rem;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+main .right h2 {
+  font-size: 1.6rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.4rem;
+}
+
+main .right h3 {
+  font-size: 1.3rem;
+  color: var(--code-keyword);
+}
+
+main .right h4 {
+  font-size: 1.1rem;
+}
+
+/* Paragraphs */
+main .right p {
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+/* Lists */
+main .right ul,
+main .right ol {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+main .right li {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+main .right li::marker {
+  color: var(--accent-blue);
+}
+
+/* Inline Code */
+main .right code {
+  background-color: var(--tertiary-bg);
+  color: var(--code-string);
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.3rem;
+  font-size: 0.9em;
+  font-family: 'Fira Code', 'Consolas', monospace;
+  border: 1px solid var(--border-color);
+}
+
+/* Code Blocks */
+main .right pre {
+  background-color: var(--code-bg) !important;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin: 1rem 0;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+main .right pre code {
+  background-color: transparent !important;
+  color: var(--code-text) !important;
+  padding: 0;
+  border: none;
+  font-size: 0.9rem;
+  display: block;
+}
+
+/* Syntax highlighting overrides for better visibility */
+main .right pre code .hljs-keyword {
+  color: var(--code-keyword) !important;
+}
+
+main .right pre code .hljs-string {
+  color: var(--code-string) !important;
+}
+
+main .right pre code .hljs-function {
+  color: var(--code-function) !important;
+}
+
+main .right pre code .hljs-comment {
+  color: var(--code-comment) !important;
+  font-style: italic;
+}
+
+main .right pre code .hljs-number {
+  color: var(--code-number) !important;
+}
+
+main .right pre code .hljs-variable,
+main .right pre code .hljs-params {
+  color: #9cdcfe !important;
+}
+
+/* Blockquotes */
+main .right blockquote {
+  border-left: 4px solid var(--accent-blue);
+  padding-left: 1rem;
+  margin: 1rem 0;
+  color: var(--text-secondary);
+  font-style: italic;
+  background-color: var(--tertiary-bg);
+  padding: 1rem;
+  border-radius: 0.3rem;
+}
+
+/* Strong/Bold text */
+main .right strong {
+  color: var(--text-highlight);
+  font-weight: 700;
+}
+
+/* Emphasis/Italic */
+main .right em {
+  color: var(--code-keyword);
+  font-style: italic;
+}
+
+/* Links (if any in markdown) */
+main .right a {
+  color: var(--accent-blue);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+main .right a:hover {
+  border-bottom-color: var(--accent-blue);
+}
+
+/* Horizontal Rule */
+main .right hr {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 2rem 0;
+}
+
+/* Tables (if AI generates tables) */
+main .right table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+}
+
+main .right th,
+main .right td {
+  border: 1px solid var(--border-color);
+  padding: 0.75rem;
+  text-align: left;
+}
+
+main .right th {
+  background-color: var(--tertiary-bg);
+  color: var(--text-highlight);
+  font-weight: 600;
+}
+
+main .right tr:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Empty state */
+main .right:empty::before {
+  content: "Click 'Review' to analyze your code...";
+  color: var(--text-muted);
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+
+@media (max-width: 768px) {
+
+  #root,
+  body,
+  html {
+    height: auto;
+    overflow-y: auto;
+  }
+
+  main {
+    height: auto;
+    min-height: 100vh;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 500px auto;
+    /* Header, Editor (fixed height), Review (auto) */
+    padding: 1rem;
+    gap: 1.5rem;
+  }
+
+  .header h3 {
+    font-size: 1.5rem;
+  }
+
+  /* Code Editor Section on Mobile */
+  main .left {
+    height: 500px;
+    /* Fixed height for editor on mobile to make it usable */
+    min-height: 400px;
+  }
+
+  /* Review Section on Mobile */
+  main .right {
+    height: auto;
+    min-height: 300px;
+    overflow: visible;
+    /* Let the content grow the container */
+  }
+
+  /* Button position check */
+  main .left .review {
+    bottom: 1rem;
+    right: 1rem;
+    padding: 0.5rem 1.5rem;
+    font-size: 1rem;
+  }
+}
