@@ -11,6 +11,9 @@
 
 [Features](#-features) • [Tech Stack](#-tech-stack) • [Installation](#-installation) • [Usage](#-usage) • [Configuration](#-configuration)
 
+
+![Preview](image.png)
+
 </div>
 
 ---
